@@ -48,3 +48,31 @@ Também pode usar a extensão Live Server do VS Code.
 - `prefers-reduced-motion` reduz animações para quem configurou essa preferência no sistema.
 - O catálogo é um conjunto de dados ilustrativos em `js/catalog.js`; atualize-o antes de apresentar o site como catálogo real.
 - O site não contém sistema de reserva em tempo real. O formulário apenas envia uma solicitação de orçamento.
+
+========================================================================================================================
+
+## Estrutura
+
+projeto/
+│
+├── index.html
+│
+├── css/
+│   ├── reset.css
+│   ├── variables.css
+│   ├── style.css
+│   ├── animations.css
+│   ├── components.css
+│   └── responsive.css
+│
+├── js/
+│
+├── video/
+│   └── locacao.mp4
+│
+└── assets/
+    └── backgrounds/
+        ├── parque-referencia.webp
+        └── mundo-verde-referencia.webp
+
+
