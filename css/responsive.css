@@ -1,0 +1,51 @@
+/* Ajustes progressivos para telas menores e interação por toque. */
+@media (max-width: 900px) {
+  .intro__grid, .contact__grid { grid-template-columns: 1fr; }
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+  .main-nav { gap: .8rem; }
+}
+@media (max-width: 680px) {
+  :root { --header-height: 70px; }
+  .container { width: min(100% - 2rem, var(--container)); }
+  .site-header { padding-inline: 1rem; }
+  .menu-toggle { display: grid; gap: 5px; width: 44px; height: 44px; place-content: center; border: 0; border-radius: 12px; background: #fff0c4; }
+  .menu-toggle span:not(.sr-only) { display: block; width: 21px; height: 2px; background: var(--ink); }
+  .main-nav { position: absolute; top: calc(100% + 8px); right: 1rem; left: 1rem; display: none; align-items: stretch; flex-direction: column; padding: 1rem; border: 1px solid rgb(0 0 0 / 7%); border-radius: 18px; background: white; box-shadow: var(--shadow-card); }
+  .main-nav.is-open { display: flex; }
+  .main-nav a { padding: .7rem; }
+  .main-nav .button { justify-content: center; }
+  .hero { min-height: 760px; min-height: 100svh; padding-top: calc(var(--header-height) + 2rem); }
+  .hero__title { font-size: clamp(3rem, 15vw, 5.2rem); }
+  .park-clouds { background-position: 60% center; opacity: .35; }
+  .park-silhouette__wheel { right: -12%; width: 62vw; }
+  .intro__features, .catalog-grid, .experience-grid { grid-template-columns: 1fr; }
+  .intro__features .feature-card:last-child { grid-column: auto; }
+  .catalog-world { padding-block: 5rem 7rem; }
+  .catalog-note, .footer__inner, .footer__bottom { align-items: flex-start; flex-direction: column; }
+  .form-row--split { grid-template-columns: 1fr; gap: 0; }
+  .experience-tile { min-height: 230px; }
+}
+
+/* Vídeo em telas menores */
+@media (max-width: 680px) {
+
+  .hero__video-layer {
+    opacity: 0.30;
+  }
+
+  .hero__video {
+    object-position: center center;
+    opacity: 0.75;
+  }
+
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+
+  .hero__video-layer {
+    display: none;
+    animation: none;
+  }
+
+}

@@ -1,0 +1,176 @@
+/* Estrutura visual principal e cenários ilustrados substituíveis. */
+body { overflow-x: hidden; background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+.site-header { position: fixed; z-index: 100; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; min-height: var(--header-height); padding-inline: max(1.5rem, calc((100vw - var(--container))/2)); background: rgb(255 250 240 / 82%); backdrop-filter: blur(16px); transition: box-shadow .25s ease, background .25s ease; }
+.site-header.is-scrolled { box-shadow: 0 8px 30px rgb(0 0 0 / 9%); background: rgb(255 250 240 / 96%); }
+.brand { display: inline-flex; align-items: center; gap: .65rem; }
+.brand__mark { display: grid; width: 42px; aspect-ratio: 1; place-items: center; border-radius: 14px; background: var(--orange); color: #3b2100; font-size: 1.5rem; }
+.brand__text { display: grid; line-height: 1; }
+.brand__text strong { font-size: 1.05rem; letter-spacing: -.04em; }
+.brand__text small { margin-top: .35rem; font-size: .58rem; font-weight: 800; letter-spacing: .15em; }
+.main-nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.8rem); font-size: .9rem; font-weight: 750; }
+.main-nav a:not(.button):hover { color: #b45a08; }
+.menu-toggle { display: none; }
+.hero { position: relative; display: flex; min-height: min(850px, 100svh); align-items: center; overflow: hidden; padding: calc(var(--header-height) + 3rem) 0 8rem; isolation: isolate; background: linear-gradient(180deg, #ff9d12 0%, #ffd83e 64%, #fff0a0 100%); }
+
+/* ==========================================================
+   HERO VIDEO BACKGROUND
+   Vídeo integrado ao cenário original com transparência.
+   ========================================================== */
+
+/* Container que ocupa toda a área da apresentação */
+.hero__video-layer {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  /* Transparência geral do vídeo */
+  opacity: 0.48;
+
+  /* Entrada visual suave */
+  animation: videoFadeIn 2.5s ease forwards;
+
+   content: "";
+
+  background: linear-gradient(
+    to bottom,
+    rgba(145, 82, 35, 0.38) 0%,
+    rgba(65, 59, 53, 0.48) 35%,
+    rgba(48, 48, 46, 0.52) 70%,
+    rgba(145, 91, 48, 0.42) 100%
+  );
+
+}
+
+/* Vídeo responsivo de fundo */
+.hero__video {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  /*
+   * Mistura o vídeo com o cenário original.
+   * A transparência permite enxergar o fundo existente.
+   */
+  opacity: 0.85;
+
+  /*
+   * Máscara de degradê:
+   * suaviza as extremidades superior e inferior,
+   * integrando o vídeo ao cenário original.
+   */
+-webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(55, 48, 42, 0.65) 8%,
+    rgba(55, 48, 42, 0.88) 20%,
+    black 35%,
+    black 65%,
+    rgba(55, 48, 42, 0.85) 82%,
+    rgba(55, 48, 42, 0.45) 93%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(55, 48, 42, 0.65) 8%,
+    rgba(55, 48, 42, 0.88) 20%,
+    black 35%,
+    black 65%,
+    rgba(55, 48, 42, 0.85) 82%,
+    rgba(55, 48, 42, 0.45) 93%,
+    transparent 100%
+  );
+}
+
+/* Degradê de integração com as cores do cenário */
+.hero__video-layer::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 157, 18, 0.30) 0%,
+    transparent 25%,
+    transparent 65%,
+    rgba(255, 216, 62, 0.38) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* Entrada progressiva do vídeo */
+@keyframes videoFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.48;
+  }
+}
+
+.world__sky, .green-sky { position: absolute; z-index: -3; inset: 0; }
+.hero__content { position: relative; z-index: 3; padding-block: 4rem; }
+.hero__title { max-width: 800px; font-size: clamp(3.2rem, 8vw, 7.4rem); line-height: .91; letter-spacing: -.075em; font-weight: 950; }
+.hero__title span { color: #fff9e8; text-shadow: 0 4px 0 rgb(112 62 0 / 12%); }
+.hero__copy { max-width: 540px; margin-top: 1.5rem; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.park-clouds { position: absolute; z-index: -1; inset: 0; opacity: .65; background: url("../assets/backgrounds/parque-referencia.webp") center 35% / cover no-repeat; mix-blend-mode: soft-light; }
+.park-silhouette { position: absolute; z-index: 1; inset: auto 0 0; height: 36%; pointer-events: none; background: linear-gradient(0deg, #9b4b12 0 12%, transparent 12%); }
+.park-silhouette__hill { position: absolute; inset: auto -5% -22% -5%; height: 70%; border-radius: 50% 50% 0 0; background: #2f733c; }
+.park-silhouette__wheel { position: absolute; right: 9%; bottom: -10%; width: min(34vw, 400px); aspect-ratio: 1; border: 9px solid #a54c14; border-radius: 50%; opacity: .8; }
+.park-silhouette__wheel::before, .park-silhouette__wheel::after { content: ""; position: absolute; inset: 50% auto auto 0; width: 100%; height: 5px; background: #a54c14; transform: rotate(45deg); }
+.park-silhouette__wheel::after { transform: rotate(-45deg); }
+.park-silhouette__tent { position: absolute; right: 43%; bottom: 2%; width: 130px; height: 100px; background: repeating-linear-gradient(90deg, #fff 0 25px, #e84e35 25px 50px); clip-path: polygon(50% 0,100% 38%,100% 100%,0 100%,0 38%); }
+.scroll-cue { position: absolute; z-index: 4; bottom: 2rem; left: 50%; display: grid; justify-items: center; gap: .55rem; transform: translateX(-50%); color: #553000; font-size: .72rem; font-weight: 800; }
+.scroll-cue span { width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 20px; }
+.scroll-cue span::after { content: ""; display: block; width: 4px; height: 7px; margin: 6px auto; border-radius: 4px; background: currentColor; animation: float 1.3s infinite; }
+.section--warm { background: linear-gradient(180deg, #fff0a0, #fff7e4 40%, #fffaf0); }
+.intro__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+.intro__copy p:not(.eyebrow) { max-width: 520px; margin-top: 1.4rem; color: var(--muted); font-size: 1.08rem; line-height: 1.8; }
+.intro__features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.intro__features .feature-card:last-child { grid-column: 1 / -1; }
+.catalog-world { position: relative; isolation: isolate; overflow: hidden; padding: 7rem 0 9rem; background: linear-gradient(180deg, #74cce7 0%, #b9e9ee 24%, #70bd70 58%, #277447 100%); }
+.green-sky { z-index: -3; background: url("../assets/backgrounds/mundo-verde-referencia.webp") center top / cover no-repeat; opacity: .52; }
+.green-clouds { position: absolute; z-index: -2; inset: 0; background: radial-gradient(ellipse at 15% 15%, rgb(255 255 255 / 60%) 0 4%, transparent 12%), radial-gradient(ellipse at 85% 22%, rgb(255 255 255 / 45%) 0 5%, transparent 13%); }
+.catalog-heading { position: relative; z-index: 2; margin-bottom: 3rem; }
+.catalog-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.catalog-note { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; color: white; font-weight: 750; }
+.landscape-foreground { position: absolute; z-index: 1; inset: auto 0 0; height: 110px; background: linear-gradient(175deg, transparent 0 25%, #185d3b 26%); pointer-events: none; }
+.section--cream { background: linear-gradient(180deg, #fffaf0, #ffe6b5); }
+.section-heading { margin-bottom: 3rem; }
+.experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.experience-tile { display: flex; min-height: 300px; flex-direction: column; justify-content: flex-end; padding: 1.7rem; overflow: hidden; border-radius: var(--radius-lg); color: white; box-shadow: var(--shadow-card); }
+.experience-tile span { margin-bottom: auto; font-weight: 900; opacity: .8; }
+.experience-tile h3 { font-size: 1.8rem; }
+.experience-tile p { margin-top: .4rem; }
+.experience-tile--one { background: linear-gradient(145deg, #f7b52b, #ed6b34); }
+.experience-tile--two { background: linear-gradient(145deg, #43b8cb, #2775a2); }
+.experience-tile--three { background: linear-gradient(145deg, #8cbd55, #277448); }
+.contact { position: relative; overflow: hidden; background: linear-gradient(135deg, #1c613f, #123c32 70%, #0d2d29); color: white; }
+.contact__decoration { position: absolute; inset: 0; opacity: .16; background: radial-gradient(circle at 10% 20%, #b8e8a4 0 1px, transparent 2px), radial-gradient(circle at 80% 70%, #b8e8a4 0 2px, transparent 3px); background-size: 55px 55px, 83px 83px; }
+.contact__grid { position: relative; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 7vw, 6rem); align-items: start; }
+.contact__copy > p:not(.eyebrow) { max-width: 460px; margin-top: 1.4rem; color: rgb(255 255 255 / 85%); line-height: 1.7; }
+.contact__note { font-size: .9rem; }
+.quote-form { padding: clamp(1.3rem, 3vw, 2.2rem); border-radius: var(--radius-lg); background: #fffaf0; color: var(--ink); box-shadow: 0 25px 70px rgb(0 0 0 / 22%); }
+.button--submit { width: 100%; background: #b65b08; }
+.site-footer { padding: 2.5rem 0 1.2rem; background: #102b25; color: white; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-bottom: 2rem; }
+.brand--footer .brand__mark { background: #f9c53d; }
+.footer__bottom { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 16%); color: rgb(255 255 255 / 65%); font-size: .78rem; }
+
+

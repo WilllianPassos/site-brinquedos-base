@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Diversão para festas e eventos. Conheça opções de brinquedos para locação e solicite um orçamento.">
+  <meta name="theme-color" content="#ffb21a">
+  <title>Seu Mundo de Diversão | Locação de Brinquedos</title>
+  <link rel="preload" as="image" href="assets/backgrounds/parque-referencia.webp">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho: navegação principal e chamada para orçamento. -->
+  <header class="site-header" data-header>
+    <a class="brand" href="#inicio" aria-label="Página inicial">
+      <span class="brand__mark" aria-hidden="true">✦</span>
+      <span class="brand__text"><strong>SEU MUNDO</strong><small>LOCAÇÃO DE BRINQUEDOS</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+      <span></span><span></span><span></span><span class="sr-only">Abrir menu</span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal" data-nav>
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Quem somos</a>
+      <a href="#catalogo">Brinquedos</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#contato" class="button button--small">Pedir orçamento</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- Mundo 1: apresentação, inspirado em parque de diversões ilustrado. -->
+   <!-- HERO: apresentação com cenário original e vídeo integrado ao fundo -->
+<section class="hero world world--park" id="inicio" aria-labelledby="hero-title">
+
+  <!-- Camada de vídeo: decorativa, sem áudio e sem controles -->
+  <div class="hero__video-layer" aria-hidden="true">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      disablepictureinpicture
+      tabindex="-1"
+    >
+      <source src="./video/locacao.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Fundo original: mantém as cores e o cenário existentes -->
+  <div class="world__sky" aria-hidden="true"></div>
+
+  <!-- Nuvens e elementos do cenário -->
+  <div
+    class="parallax-layer park-clouds"
+    data-parallax="0.12"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Conteúdo principal -->
+  <div class="hero__content container">
+
+    <p class="eyebrow reveal">
+      Festas mais divertidas começam aqui
+    </p>
+
+    <h1 class="hero__title reveal" id="hero-title">
+      Toda festa merece<br>
+      <span>um mundo de diversão.</span>
+    </h1>
+
+    <p class="hero__copy reveal">
+      Brinquedos e experiências para transformar
+      comemorações em momentos inesquecíveis.
+    </p>
+
+    <div class="hero__actions reveal">
+      <a class="button" href="#catalogo">
+        Explorar brinquedos <span aria-hidden="true">→</span>
+      </a>
+
+      <a class="button button--light" href="#contato">
+        Solicitar orçamento
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Elementos decorativos em primeiro plano -->
+  <div class="park-silhouette" aria-hidden="true">
+    <span class="park-silhouette__wheel"></span>
+    <span class="park-silhouette__tent"></span>
+    <span class="park-silhouette__hill"></span>
+  </div>
+
+  <!-- Indicador de rolagem -->
+  <a class="scroll-cue" href="#sobre">
+    <span></span>
+    Role para explorar
+  </a>
+
+</section>
+
+    <!-- Sobre: texto institucional provisório, pronto para personalização. -->
+    <section class="intro section section--warm" id="sobre" aria-labelledby="intro-title">
+      <div class="container intro__grid">
+        <div class="intro__copy reveal">
+          <p class="eyebrow eyebrow--dark">Alegria em cada detalhe</p>
+          <h2 class="section-title" id="intro-title">A diversão é nossa especialidade.</h2>
+          <p>Levamos opções de entretenimento para festas, aniversários, escolas e eventos. Escolha os brinquedos, conte como será sua comemoração e peça uma proposta para sua data.</p>
+          <a class="text-link" href="#contato">Vamos planejar sua festa <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="intro__features">
+          <article class="feature-card reveal"><span class="feature-card__icon">🎈</span><h3>Mais diversão</h3><p>Opções para diferentes idades e tipos de comemoração.</p></article>
+          <article class="feature-card reveal"><span class="feature-card__icon">🎪</span><h3>Mais possibilidades</h3><p>Monte uma combinação de atrações para seu evento.</p></article>
+          <article class="feature-card reveal"><span class="feature-card__icon">💬</span><h3>Atendimento próximo</h3><p>Converse com nossa equipe e consulte disponibilidade.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mundo 2: cenário verde, catálogo e cartões preenchidos por catalog.js. -->
+    <section class="catalog-world world world--green" id="catalogo" aria-labelledby="catalog-title">
+      <div class="green-sky" aria-hidden="true"></div>
+      <div class="parallax-layer green-clouds" data-parallax="0.08" aria-hidden="true"></div>
+      <div class="catalog-heading container">
+        <p class="eyebrow reveal">Escolha sua próxima aventura</p>
+        <h2 class="section-title section-title--light reveal" id="catalog-title">Um mundo de brinquedos<br>para a sua festa.</h2>
+        <p class="section-lead reveal">Conheça algumas categorias e peça informações sobre os itens disponíveis.</p>
+      </div>
+      <div class="catalog-grid container" data-catalog aria-live="polite">
+        <!-- Cartões criados a partir dos dados em js/catalog.js. -->
+      </div>
+      <div class="catalog-note container reveal">
+        <p>Não encontrou o que procura? Conte para nós como será sua festa.</p>
+        <a class="button button--light" href="#contato">Consultar outras opções</a>
+      </div>
+      <div class="landscape-foreground" aria-hidden="true"></div>
+    </section>
+
+    <!-- Seção de experiência: imagens reais do evento poderão ser adicionadas depois. -->
+    <section class="experience section section--cream" id="experiencias" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow eyebrow--dark">Momentos que ficam</p>
+          <h2 class="section-title" id="experience-title">Sua festa, do seu jeito.</h2>
+          <p class="section-lead section-lead--dark">Uma área preparada para apresentar fotos, combinações de brinquedos e ideias para diferentes eventos.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-tile experience-tile--one reveal"><span>01</span><h3>Aniversários</h3><p>Uma comemoração cheia de energia.</p></article>
+          <article class="experience-tile experience-tile--two reveal"><span>02</span><h3>Eventos escolares</h3><p>Atividades para reunir e divertir.</p></article>
+          <article class="experience-tile experience-tile--three reveal"><span>03</span><h3>Confraternizações</h3><p>Mais motivos para celebrar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato: sem pagamento; envio de pedido de orçamento via Formcarry. -->
+    <section class="contact section" id="contato" aria-labelledby="contact-title">
+      <div class="contact__decoration" aria-hidden="true"></div>
+      <div class="container contact__grid">
+        <div class="contact__copy reveal">
+          <p class="eyebrow">Vamos tirar a ideia do papel?</p>
+          <h2 class="section-title section-title--light" id="contact-title">Conte como será sua festa.</h2>
+          <p>Preencha os dados e envie sua solicitação. Nossa equipe poderá entrar em contato para conversar sobre os brinquedos e a disponibilidade.</p>
+          <p class="contact__note">O envio deste formulário é uma solicitação de orçamento, não uma reserva confirmada.</p>
+        </div>
+        <form class="quote-form reveal" data-quote-form action="https://formcarry.com/s/COLOQUE_SEU_ENDPOINT" method="POST">
+          <!-- Substitua o endpoint acima pelo endereço gerado na sua conta Formcarry. -->
+          <div class="form-row">
+            <label for="name">Nome *</label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="form-row form-row--split">
+            <div><label for="phone">WhatsApp *</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required></div>
+            <div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150"></div>
+          </div>
+          <div class="form-row form-row--split">
+            <div><label for="event-date">Data do evento</label><input id="event-date" name="event_date" type="date"></div>
+            <div><label for="event-type">Tipo de evento</label>
+              <select id="event-type" name="event_type"><option value="">Selecione</option><option>Aniversário</option><option>Evento escolar</option><option>Confraternização</option><option>Outro</option></select>
+            </div>
+          </div>
+          <div class="form-row"><label for="location">Bairro / cidade do evento</label><input id="location" name="location" maxlength="120" autocomplete="address-level2"></div>
+          <div class="form-row"><label for="message">Quais brinquedos ou serviços procura?</label><textarea id="message" name="message" rows="4" maxlength="1500"></textarea></div>
+          <div class="honeypot" aria-hidden="true"><label for="website">Não preencha este campo</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <label class="privacy-check"><input type="checkbox" name="privacy_consent" value="yes" required><span>Concordo que meus dados sejam usados para responder a esta solicitação. *</span></label>
+          <button class="button button--submit" type="submit">Enviar pedido de orçamento <span aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          <small class="form-legal">Não solicitamos dados de pagamento. Consulte nossa política de privacidade.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé com dados provisórios: substituir pelos contatos oficiais antes de publicar. -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <a class="brand brand--footer" href="#inicio"><span class="brand__mark" aria-hidden="true">✦</span><span class="brand__text"><strong>SEU MUNDO</strong><small>LOCAÇÃO DE BRINQUEDOS</small></span></a>
+      <p>Brincadeiras, encontros e boas lembranças.</p>
+      <a href="#contato">Fale com a gente ↑</a>
+    </div>
+    <div class="container footer__bottom"><span>© <span data-year></span> Seu Mundo. Todos os direitos reservados.</span><span>Site demonstrativo — personalize antes de publicar.</span></div>
+  </footer>
+</body>
+</html>
